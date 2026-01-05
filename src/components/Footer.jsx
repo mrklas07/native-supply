@@ -21,7 +21,7 @@ const Footer = () => {
         {/* Lado Derecho: Redes y Legal */}
         <div className="flex flex-col items-start md:items-end gap-6">
           <div className="flex gap-6 text-native-silver">
-            <a href="#" className="hover:text-native-chrome transition-colors"><Instagram size={20} /></a>
+            <a href="https://www.instagram.com/native_raw?igsh=ZGdwNnZ6YWpkd2Q1" className="hover:text-native-chrome transition-colors"><Instagram size={20} /></a>
             <a href="#" className="hover:text-native-chrome transition-colors"><Twitter size={20} /></a>
             <a href="#" className="hover:text-native-chrome transition-colors"><Mail size={20} /></a>
           </div>

@@ -6,6 +6,8 @@ import Manifesto from '../components/Manifesto';
 import Marquee from '../components/Marquee'; 
 import Footer from '../components/Footer';
 import BackgroundRune from '../components/BackgroundRune';
+// IMPORTAMOS LA VISIÓN
+import Vision from '../components/Vision'; 
 
 const Home = () => {
   const navigate = useNavigate();
@@ -17,8 +19,12 @@ const Home = () => {
   return (
     <div className="min-h-screen w-full bg-native-black overflow-x-hidden relative selection:bg-native-chrome selection:text-native-black">
       <div className="noise-overlay"></div>
+      
+      {/* Navbar fijo arriba */}
       <Navbar />
-      <div className="h-screen w-full flex flex-col items-center justify-center relative overflow-hidden">
+
+      {/* --- SECCIÓN 1: ORIGIN (Inicio) --- */}
+      <section id="origin" className="h-screen w-full flex flex-col items-center justify-center relative overflow-hidden">
         <BackgroundRune />
         <motion.div variants={containerVariants} initial="hidden" animate="visible" className="flex flex-col items-center relative z-10">
           <motion.h1 variants={itemVariants} className="font-display text-7xl md:text-[10rem] font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-native-chrome to-native-silver leading-none">
@@ -32,10 +38,25 @@ const Home = () => {
             </button>
           </motion.div>
         </motion.div>
-      </div>
-      <Manifesto />
+      </section>
+
+      {/* --- SECCIÓN 2: RAW (Manifesto) --- */}
+      <section id="raw">
+        <Manifesto />
+      </section>
+
+      {/* --- SECCIÓN 3: VISION (NUEVA) --- */}
+      <section id="vision">
+        <Vision />
+      </section>
+
+      {/* Marquee como separador */}
       <Marquee />
-      <Footer />
+
+      {/* --- SECCIÓN 4: DROP (Footer/Redes) --- */}
+      <section id="drop">
+        <Footer />
+      </section>
     </div>
   );
 };
