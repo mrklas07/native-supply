@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -8,19 +8,25 @@ export default {
     extend: {
       colors: {
         native: {
-          black: '#050508',       // Deep Space Black
-          charcoal: '#0D0D0D',    // Para fondos secundarios
-          chrome: '#E0E5FF',      // Blanco frío / Efecto Cromo base
-          silver: '#8C8C9A',      // Metal oscuro para textos secundarios
-          accent: '#FFFFFF',      // Brillo puro
-        }
+          // FONDO: Un azul noche profundo, no negro.
+          midnight: '#020617', 
+          // DEGRADADO: Un azul real sutil para dar luz.
+          cobalt: '#1e3a8a',   
+          // DETALLE: Plata metalizada.
+          silver: '#E2E8F0',   
+          // DETALLE SUAVE: Gris azulado para textos secundarios.
+          steel: '#94A3B8',    
+          // TEXTO PRINCIPAL: Blanco puro.
+          white: '#FFFFFF',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Oswald', 'sans-serif'], 
+        display: ['"Syncopate"', 'sans-serif'],
+        sans: ['"Inter"', 'sans-serif'],
+        mono: ['"Space Mono"', 'monospace'],
       },
-      backgroundImage: {
-        'chrome-gradient': 'linear-gradient(135deg, #E0E5FF 0%, #8C8C9A 50%, #E0E5FF 100%)',
+      boxShadow: {
+        'silver-glow': '0 0 20px -5px rgba(226, 232, 240, 0.3)', // Brillo plateado
       }
     },
   },

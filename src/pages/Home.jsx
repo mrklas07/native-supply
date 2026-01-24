@@ -1,62 +1,102 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+
+// Importación de Componentes
 import Navbar from '../components/Navbar';
 import Manifesto from '../components/Manifesto';
 import Marquee from '../components/Marquee'; 
 import Footer from '../components/Footer';
-import BackgroundRune from '../components/BackgroundRune';
-// IMPORTAMOS LA VISIÓN
-import Vision from '../components/Vision'; 
+import Vision from '../components/Vision';
+import HeroCarousel from '../components/HeroCarousel';
+import FeaturedDrop from '../components/FeaturedDrop'; // <--- 1. IMPORTAMOS
 
 const Home = () => {
   const navigate = useNavigate();
   const handleEnterSystem = () => navigate('/dashboard');
 
-  const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.3 } } };
-  const itemVariants = { hidden: { opacity: 0, y: 30, filter: 'blur(10px)' }, visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 1.2 } } };
+  const containerVariants = { 
+    hidden: { opacity: 0 }, 
+    visible: { 
+      opacity: 1, 
+      transition: { staggerChildren: 0.3, delayChildren: 0.5 } 
+    } 
+  };
+  
+  const itemVariants = { 
+    hidden: { opacity: 0, y: 40, filter: 'blur(10px)' }, 
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      filter: 'blur(0px)', 
+      transition: { duration: 1.5, ease: "easeOut" } 
+    } 
+  };
 
   return (
-    <div className="min-h-screen w-full bg-native-black overflow-x-hidden relative selection:bg-native-chrome selection:text-native-black">
-      <div className="noise-overlay"></div>
+    <div className="min-h-screen w-full relative selection:bg-native-white selection:text-native-midnight overflow-x-hidden">
       
-      {/* Navbar fijo arriba */}
       <Navbar />
 
-      {/* --- SECCIÓN 1: ORIGIN (Inicio) --- */}
-      <section id="origin" className="h-screen w-full flex flex-col items-center justify-center relative overflow-hidden">
-        <BackgroundRune />
-        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="flex flex-col items-center relative z-10">
-          <motion.h1 variants={itemVariants} className="font-display text-7xl md:text-[10rem] font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-native-chrome to-native-silver leading-none">
+      {/* HERO SECTION */}
+      <HeroCarousel>
+        <motion.div 
+          variants={containerVariants} 
+          initial="hidden" 
+          animate="visible" 
+          className="flex flex-col items-center text-center px-4"
+        >
+          <motion.h1 
+            variants={itemVariants} 
+            className="font-display text-6xl md:text-[10rem] font-bold tracking-tighter text-white leading-none drop-shadow-2xl mix-blend-overlay"
+          >
             NATIVE
           </motion.h1>
-          <motion.p variants={itemVariants} className="mt-8 font-sans text-native-silver tracking-[0.4em] text-xs md:text-sm uppercase">Return to Origin</motion.p>
+          
+          <motion.p 
+            variants={itemVariants} 
+            className="mt-6 font-sans text-native-silver tracking-[0.3em] text-xs md:text-sm uppercase font-bold flex items-center gap-4"
+          >
+            <span className="w-8 h-[1px] bg-native-silver/50 hidden md:block"></span>
+            Made to Feel Right
+            <span className="w-8 h-[1px] bg-native-silver/50 hidden md:block"></span>
+          </motion.p>
+          
+          {/* 3. CAMBIO DE TEXTO DEL BOTÓN */}
           <motion.div variants={itemVariants} className="mt-16">
-            <button onClick={handleEnterSystem} className="group relative px-10 py-3 bg-transparent border border-native-silver/30 overflow-hidden transition-all duration-300 hover:border-native-chrome cursor-pointer">
-              <div className="absolute inset-0 w-0 bg-native-chrome opacity-10 group-hover:w-full transition-all"></div>
-              <span className="relative text-native-chrome font-sans text-[10px] md:text-xs tracking-[0.25em] uppercase group-hover:text-white transition-colors">Enter System</span>
+            <button 
+              onClick={handleEnterSystem} 
+              className="group relative px-12 py-4 bg-white/10 backdrop-blur-md border border-white/20 overflow-hidden shadow-silver-glow transition-all duration-500 cursor-pointer rounded-sm hover:scale-105 hover:bg-white hover:border-white"
+            >
+              <span className="relative font-display font-bold text-xs md:text-sm tracking-[0.2em] uppercase text-white group-hover:text-native-midnight transition-colors">
+                EXPLORE COLLECTION
+              </span>
             </button>
           </motion.div>
+
         </motion.div>
+      </HeroCarousel>
+
+      {/* 2. NUEVA SECCIÓN DE PRODUCTOS (FEATURED) */}
+      <section id="featured">
+        <FeaturedDrop />
       </section>
 
-      {/* --- SECCIÓN 2: RAW (Manifesto) --- */}
+      {/* RESTO DE SECCIONES */}
       <section id="raw">
         <Manifesto />
       </section>
 
-      {/* --- SECCIÓN 3: VISION (NUEVA) --- */}
       <section id="vision">
         <Vision />
       </section>
 
-      {/* Marquee como separador */}
       <Marquee />
 
-      {/* --- SECCIÓN 4: DROP (Footer/Redes) --- */}
       <section id="drop">
         <Footer />
       </section>
+      
     </div>
   );
 };
